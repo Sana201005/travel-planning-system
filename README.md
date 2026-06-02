@@ -1,7 +1,9 @@
 🌍 AI Travel Planning System
+
 An intelligent web-based travel planning application that helps users create personalized travel itineraries based on their destination and trip duration. The system includes user authentication, itinerary generation, Google Maps route integration, and an AI-powered travel chatbot for travel assistance.
 
 📌 Features
+
 🔐 User Registration and Login System
 ✈️ Smart Travel Itinerary Generation
 🗺️ Google Maps Route Integration
@@ -76,7 +78,7 @@ AI-based travel assistant
 
 ⚙️ Installation
 Clone Repository
-git clone https://github.com/your-username/travel-planning-system.git
+git clone https://github.com/Sana201005/travel-planning-system.git
 cd travel-planning-system
 Create Virtual Environment
 python -m venv venv

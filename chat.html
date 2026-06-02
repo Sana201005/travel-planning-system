@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel Chatbot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+}
+
+.chat-box {
+    width: 420px;
+    margin: auto;
+    margin-top: 50px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    height: 80vh;
+    overflow-y: auto;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.user {
+    background: #0072ff;
+    text-align: right;
+}
+
+.bot {
+    background: #444;
+}
+
+form {
+    display: flex;
+    margin-top: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 10px;
+    margin-left: 5px;
+    border: none;
+    background: #00c6ff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-box">
+
+    <h3>Travel Chatbot 🤖</h3>
+
+    <!-- USER MESSAGE -->
+    {% if user_input %}
+        <div class="message user">
+            {{ user_input }}
+        </div>
+    {% endif %}
+
+    <!-- BOT RESPONSE -->
+    {% if itinerary %}
+        <div class="message bot">
+            <b>Your Itinerary ({{ days }} Days)</b><br><br>
+
+            {% for day in itinerary %}
+                <b>Day {{ day.day }}</b><br>
+
+                {% for activity in day.activities %}
+                    • {{ activity }}<br>
+                {% endfor %}
+
+                <br>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- INPUT BOX -->
+    <form method="POST">
+        <input type="text" name="message" placeholder="Plan my trip..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    <a href="{{ day.map_link }}" target="_blank">
+    View Route 🗺️
+</a>
+
+
+</div>
+
+</body>
+</html>

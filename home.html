@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Travel Planner</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🌊 Animated Background */
+body {
+    height: 100vh;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* 💎 Glass Card */
+.container {
+    width: 420px;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    color: white;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+label {
+    margin-top: 10px;
+    display: block;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* ✨ Input Glow Effect */
+input:focus, textarea:focus {
+    box-shadow: 0 0 10px #6dd5ed;
+    transform: scale(1.02);
+}
+
+textarea {
+    resize: none;
+}
+
+/* 🚀 Button Animation */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #6dd5ed, #2193b0);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+/* Hover Effect */
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #6dd5ed;
+}
+
+/* Click Effect */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Floating Animation */
+.container:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+/* Small note */
+.note {
+    font-size: 12px;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.chat-btn{
+    background:#00c6ff;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+}
+.chat-btn:hover{
+    background:#00b0ff;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✈️ AI Travel Planner</h1>
+
+    <form method="POST">
+
+        <label>From</label>
+        <input type="text" name="from_place" placeholder="Enter boarding point" required>
+
+        <label>To</label>
+        <input type="text" name="to_place" placeholder="Enter destination" required>
+
+        <label>Travel Date</label>
+        <input type="date" name="start_date" required>
+
+        <label>Return Date</label>
+        <input type="date" name="end_date" required>
+
+        <label>Describe your trip</label>
+        <textarea name="query" rows="3" placeholder="3 day Goa trip with beaches and nightlife"></textarea>
+
+        <!-- ✅ THIS IS REQUIRED -->
+        <input type="number" name="days" placeholder="No of Days" required> 
+
+        <button type="submit">✨ Generate Plan</button>
+
+        <div class="note">
+            💡 Example: adventure, food, beach, mountains
+        </div>
+
+        <br>
+        <a href="/chat" class="chat-btn">
+    Travel Assistant 🤖
+</a>
+
+    </form>
+<button onclick="window.location.href='/chat'"
+style="padding:10px 20px;background:#00c6ff;border:none;color:white;border-radius:8px;cursor:pointer;">
+    Open Chatbot 🤖
+</button>
+    </form>
+</div>
+
+</body>
+</html>

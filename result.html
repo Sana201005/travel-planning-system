@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Itinerary</title>
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #1b2735, #2a5298);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    margin: 0;
+    padding: 20px;
+    color: white;
+}
+
+/* Background animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Container */
+.container {
+    max-width: 850px;
+    margin: auto;
+    animation: fadeIn 1s ease;
+}
+
+/* Fade in page */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+    animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0.8); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+/* Info box */
+.info {
+    text-align: center;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* Day Card */
+.day-card {
+    background: rgba(255,255,255,0.12);
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+}
+
+/* Stagger animation */
+.day-card:nth-child(1) { animation-delay: 0.2s; }
+.day-card:nth-child(2) { animation-delay: 0.4s; }
+.day-card:nth-child(3) { animation-delay: 0.6s; }
+.day-card:nth-child(4) { animation-delay: 0.8s; }
+.day-card:nth-child(5) { animation-delay: 1s; }
+
+@keyframes slideUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Day title */
+.day-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Activity */
+.activity {
+    padding: 10px;
+    margin: 6px 0;
+    background: rgba(255,255,255,0.18);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.activity:hover {
+    transform: translateX(8px);
+    background: rgba(255,255,255,0.3);
+}
+
+/* Button */
+.map-btn {
+    display: block;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.map-btn:hover {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.05);
+}
+
+.container a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #6dd5ed;
+    text-decoration: none;
+}
+
+a:hover {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌍 Your Travel Plan</h1>
+
+    <div class="info">
+        <p><b>From:</b> {{from_place}}</p>
+        <p><b>To:</b> {{to_place}}</p>
+        <p><b>Total Days:</b> {{days}}</p>
+    </div>
+
+    {% for day in itinerary %}
+<div class="day-card">
+
+    <div class="day-title">
+        📅 Day {{ loop.index }}
+    </div>
+
+    {% if day.day %}
+        <div class="sub-title">{{ day.day }}</div>
+    {% endif %}
+
+    {% for act in day.activities %}
+        <div class="activity">✨ {{ act }}</div>
+    {% endfor %}
+
+    <!-- 👇 ADD GOOGLE MAPS BUTTON HERE -->
+    {% if day.map_link %}
+    <a href="{{ day.map_link }}" target="_blank">
+    <button style="padding:8px;background:#00c6ff;border:none;color:white;border-radius:8px;">
+        Open Map Route
+    </button>
+</a>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+    <a href="/home">⬅ Plan Another Trip</a>
+    <a href="/chat">
+    <button style="
+        padding:10px;
+        margin-top:10px;
+        background:#00c6ff;
+        border:none;
+        color:white;
+        border-radius:8px;
+        cursor:pointer;">
+        🤖 Ask Travel Assistant
+    </button>
+</a>
+    <a href="/chat">Chat with Travel Assistant 🤖</a>
+
+</div>
+
+</body>
+</html>

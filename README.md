@@ -2,6 +2,7 @@
 
 An intelligent web-based travel planning application that helps users create personalized travel itineraries based on their destination and trip duration. The system includes user authentication, itinerary generation, Google Maps route integration, and an AI-powered travel chatbot for travel assistance.
 
+
 📌 Features
 
 🔐 User Registration and Login System
@@ -19,6 +20,7 @@ An intelligent web-based travel planning application that helps users create per
 💻 Interactive and Responsive User Interface
 
 🚪 Secure Logout Functionality
+
 
 🛠️ Technologies Used
 
@@ -39,6 +41,7 @@ Flask
 Database
 
 SQLite
+
 
 📂 Project Structure
 
@@ -67,6 +70,7 @@ Travel-Planning-System/
 
 └── README.md
 
+
 🚀 How It Works
 
 User Authentication
@@ -94,6 +98,7 @@ Example:
 
 "I want a 5 day Manali adventure trip"
 
+
 The chatbot extracts:
 
 Destination
@@ -103,6 +108,7 @@ Number of days
 Travel interests
 
 and generates a customized itinerary.
+
 
 📸 Screens
 
@@ -129,6 +135,7 @@ Day-wise itinerary with route generation
 Chatbot Page
 
 AI-based travel assistant
+
 
 ⚙️ Installation
 
@@ -158,6 +165,7 @@ python app.py
 Open:
 
 http://127.0.0.1:5001
+
 
 🎯 Supported Destinations
 

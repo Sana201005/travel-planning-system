@@ -5,12 +5,19 @@ An intelligent web-based travel planning application that helps users create per
 📌 Features
 
 🔐 User Registration and Login System
+
 ✈️ Smart Travel Itinerary Generation
+
 🗺️ Google Maps Route Integration
+
 🤖 AI Travel Chatbot
+
 📅 Day-wise Travel Planning
+
 🌎 Multiple Destination Support
+
 💻 Interactive and Responsive User Interface
+
 🚪 Secure Logout Functionality
 
 🛠️ Technologies Used
